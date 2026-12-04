@@ -84,15 +84,14 @@ class PaymentResult {
 }
 
 class Api {
-  /// Set this to e.g. 'http://192.168.1.5:8080' when running on a real phone.
   static String? hostOverride;
 
   static String get baseUrl {
     if (hostOverride != null) return hostOverride!;
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8080'; // Android emulator -> your laptop
+      return 'http://10.0.2.2:8080'; 
     }
-    return 'http://localhost:8080'; // Windows / web / iOS simulator
+    return 'http://localhost:8080'; 
   }
 
   static String? token;
@@ -169,7 +168,6 @@ class Api {
     throw ApiException(msg);
   }
 
-  // ---- Auth ----
   static Future<void> login(String email, String password) async {
     final j = await _send('POST', '/api/auth/login', body: {'email': email, 'password': password});
     await _saveAuth(j);
@@ -181,7 +179,6 @@ class Api {
     await _saveAuth(j);
   }
 
-  // ---- Movies & shows ----
   static Future<List<Movie>> movies({String search = ''}) async {
     final q = search.isEmpty ? '' : '?search=${Uri.encodeQueryComponent(search)}';
     final j = await _send('GET', '/api/movies$q') as List;
@@ -198,7 +195,6 @@ class Api {
     return j.map((e) => Seat.fromJson(e)).toList();
   }
 
-  // ---- Bookings & payments ----
   static Future<Booking> createBooking(int showId, List<int> seatIds) async {
     final j = await _send('POST', '/api/bookings', body: {'showId': showId, 'seatIds': seatIds});
     return Booking.fromJson(j);
