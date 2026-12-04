@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'api.dart';
 import 'common.dart';
 
-/// Returns true if the user is logged in (opens the login screen if needed).
 Future<bool> requireLogin(BuildContext context) async {
   if (Api.token != null) return true;
   await Navigator.push(context, MaterialPageRoute(builder: (_) => const AuthScreen()));
