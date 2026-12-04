@@ -3,7 +3,6 @@ import 'api.dart';
 import 'auth_screen.dart';
 import 'common.dart';
 
-// ---------------- Movie detail + shows ----------------
 class MovieScreen extends StatefulWidget {
   final Movie movie;
   const MovieScreen({super.key, required this.movie});
@@ -71,7 +70,6 @@ class _MovieScreenState extends State<MovieScreen> {
   }
 }
 
-// ---------------- Seat selection ----------------
 class SeatScreen extends StatefulWidget {
   final ShowItem show;
   const SeatScreen({super.key, required this.show});
@@ -311,7 +309,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 }
 
-// ---------------- My bookings ----------------
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
   @override
