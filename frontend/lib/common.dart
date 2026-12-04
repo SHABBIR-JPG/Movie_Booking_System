@@ -42,8 +42,6 @@ Widget errorBox(BuildContext context, Object e, VoidCallback retry) {
   );
 }
 
-/// Works with any backend wording: CANCELLED / CANCELED / EXPIRED -> cancelled,
-/// CONFIRMED / PAID / SUCCESS / COMPLETED -> confirmed, anything else -> pending.
 enum BState { confirmed, pending, cancelled }
 
 BState bookingState(String status) {
